@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزائر AI - صناعة الفيديوهات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0d1425;color:white}
+header{padding:22px 16px;text-align:center;background:#172440;border-bottom:2px solid #18c995}
+header h1{margin:0;color:#35e0ac;font-size:30px}
+header p{color:#d5dced}
+main{max-width:650px;margin:22px auto;padding:15px}
+.panel{background:#192640;padding:20px;border-radius:18px;margin-bottom:18px}
+h2{color:#43e2b1;font-size:20px}
+label{display:block;margin:16px 0 8px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #435575;border-radius:10px;background:#101b30;color:white;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+input[type=file]{padding:10px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#13bd88;color:#071b18;font-size:17px;font-weight:bold;margin-top:15px}
+button:active{opacity:.8}
+.preview{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.preview img{width:100px;height:100px;object-fit:cover;border-radius:12px;border:2px solid #43e2b1}
+.note{color:#c2cde0;font-size:13px;line-height:1.8}
+#result{margin-top:15px;padding:12px;border-radius:10px;background:#101b30;line-height:1.8}
+footer{text-align:center;color:#9aa9c2;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🇩🇿 جزائر AI</h1>
+<p>حوّل أفكارك إلى فيديوهات بالذكاء الاصطناعي</p>
+</header>
+<main>
+<section class="panel">
+<h2>🎬 أنشئ فيديوك</h2>
+<label>1. ارفع صورة الشخصية الأولى</label>
+<input type="file" id="img1" accept="image/*">
+<label>2. ارفع صورة الشخصية الثانية</label>
+<input type="file" id="img2" accept="image/*">
+<div class="preview" id="preview"></div>
+<label>3. اكتب الحوار</label>
+<textarea id="dialogue" placeholder="اكتب الحوار بين الشخصيتين هنا..."></textarea>
+<label>4. لغة الحوار</label>
+<select id="language">
+<option>الدارجة الجزائرية</option>
+<option>العربية الفصحى</option>
+</select>
+<label>5. نوع الصوت</label>
+<select id="voice">
+<option>صوت رجل</option>
+<option>صوت امرأة</option>
+<option>صوتان مختلفان</option>
+</select>
+<label>6. مدة الفيديو</label>
+<select id="duration">
+<option value="15">15 ثانية</option>
+<option value="30">30 ثانية</option>
+<option value="60">60 ثانية</option>
+</select>
+<label>7. جودة الفيديو</label>
+<select id="quality">
+<option>360p</option>
+<option selected>720p</option>
+<option>1080p</option>
+</select>
+<button onclick="prepareVideo()">🎥 تجهيز طلب الفيديو</button>
+<div id="result" class="note">ستظهر تفاصيل طلبك هنا.</div>
+</section>
+<section class="panel">
+<h2>ℹ️ عن جزائر AI</h2>
+<p class="note">منصة عربية لصناعة الفيديوهات الإبداعية. يمكنك رفع الشخصيات وكتابة الحوارات واختيار إعدادات الفيديو.</p>
+<p class="note">محرك توليد الفيديو والصوت سيُربط في مرحلة لاحقة.</p>
+</section>
+</main>
+<footer>جزائر AI 🇩🇿 - جميع الحقوق محفوظة</footer>
+<script>
+const preview=document.getElementById('preview');
+['img1','img2'].forEach(id=>{
+ document.getElementById(id).addEventListener('change',e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  let old=document.getElementById('p-'+id);
+  if(old)old.remove();
+  const image=document.createElement('img');
+  image.id='p-'+id;
+  image.src=URL.createObjectURL(file);
+  preview.appendChild(image);
+ });
+});
+function prepareVideo(){
+ const dialogue=document.getElementById('dialogue').value.trim();
+ if(!dialogue){
+  alert('اكتب الحوار أولاً!');
+  return;
+ }
+ const duration=document.getElementById('duration').value;
+ const quality=document.getElementById('quality').value;
+ const language=document.getElementById('language').value;
+ const voice=document.getElementById('voice').value;
+ document.getElementById('result').innerHTML=
+ '✅ تم تجهيز إعدادات طلبك!<br>'+
+ 'اللغة: '+language+'<br>'+
+ 'الصوت: '+voice+'<br>'+
+ 'المدة: '+duration+' ثانية<br>'+
+ 'الجودة: '+quality+
+ '<br><br>ملاحظة: لم يتم إنشاء فيديو بعد؛ يجب ربط محرك توليد فيديو حقيقي أولاً.';
+}
+</script>
+</body>
+</html>
