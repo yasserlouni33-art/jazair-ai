@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزائر AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1425;color:white;font-family:Arial}
+header{text-align:center;background:#192b49;padding:25px}
+h1{color:#35e0ac}
+main{max-width:600px;margin:auto;padding:15px}
+section{background:#192640;padding:20px;border-radius:16px;margin:15px 0}
+h2{color:#35e0ac}
+label{display:block;margin:15px 0 7px}
+input,textarea,select{
+width:100%;padding:13px;border-radius:9px;
+border:1px solid #526580;background:#101b30;color:white
+}
+textarea{height:110px}
+button{width:100%;padding:15px;margin-top:18px;
+background:#13bd88;color:#071b18;border:0;
+border-radius:10px;font-size:17px;font-weight:bold}
+img{width:100px;height:100px;object-fit:cover;margin:8px;border-radius:12px}
+#result{background:#101b30;padding:12px;margin-top:15px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+<h1>🇩🇿 جزائر AI</h1>
+<p>أنشئ فيديوهاتك بالذكاء الاصطناعي</p>
+</header>
+<main>
+<section>
+<h2>🎬 إنشاء فيديو جديد</h2>
+
+<label>الصورة الأولى</label>
+<input type="file" id="img1" accept="image/*">
+
+<label>الصورة الثانية</label>
+<input type="file" id="img2" accept="image/*">
+
+<div id="preview"></div>
+
+<label>اكتب الحوار</label>
+<textarea id="dialogue" placeholder="اكتب الحوار هنا..."></textarea>
+
+<label>لغة الحوار</label>
+<select id="language">
+<option>الدارجة الجزائرية</option>
+<option>العربية الفصحى</option>
+</select>
+
+<label>الصوت</label>
+<select id="voice">
+<option>صوت رجل</option>
+<option>صوت امرأة</option>
+<option>صوتان مختلفان</option>
+</select>
+
+<label>مدة الفيديو</label>
+<select id="duration">
+<option value="15">15 ثانية</option>
+<option value="30">30 ثانية</option>
+<option value="60">60 ثانية</option>
+</select>
+
+<label>جودة الفيديو</label>
+<select id="quality">
+<option>360p</option>
+<option selected>720p</option>
+<option>1080p</option>
+</select>
+
+<button onclick="createRequest()">🎥 تجهيز الفيديو</button>
+<div id="result">ستظهر إعدادات طلبك هنا.</div>
+</section>
+
+<section>
+<h2>عن جزائر AI</h2>
+<p>منصة عربية لصناعة الفيديوهات الإبداعية.</p>
+<p>سيتم ربط محرك إنشاء الفيديو الحقيقي في مرحلة لاحقة.</p>
+</section>
+</main>
+
+<script>
+['img1','img2'].forEach(id=>{
+document.getElementById(id).addEventListener('change',e=>{
+const f=e.target.files[0];
+if(!f)return;
+let img=document.createElement('img');
+img.src=URL.createObjectURL(f);
+document.getElementById('preview').appendChild(img);
+});
+});
+
+function createRequest(){
+let dialogue=document.getElementById('dialogue').value;
+if(!dialogue.trim()){
+alert('اكتب الحوار أولاً');
+return;
+}
+document.getElementById('result').innerHTML=
+'تم تجهيز الطلب بنجاح!<br>'+
+'اللغة: '+document.getElementById('language').value+
+'<br>الصوت: '+document.getElementById('voice').value+
+'<br>المدة: '+document.getElementById('duration').value+' ثانية'+
+'<br>الجودة: '+document.getElementById('quality').value+
+'<br>لم يتم توليد الفيديو بعد. يلزم ربط محرك ذكاء اصطناعي.';
+}
+</script>
+</body>
+</html>
